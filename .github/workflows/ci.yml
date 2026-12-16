@@ -1,35 +1,20 @@
-name: CI
+name: Payment Ledger CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
 
 jobs:
-  test:
+  ledger-ci-gate:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Run checks
-        run: echo "CI is running"
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+      - name: Register CI gate
+        run: echo "CI gate registered!"
